@@ -25,8 +25,8 @@ network:
 tools:
   bash: true
 imports:
-  - carlkidcrypto/shared-workflows/shared/docs-continuous-improvement-core.md@f1f9056d69addcc7b59be128e417a9e7338cbdab
-  - carlkidcrypto/shared-workflows/shared/pr-preflight-checklist.md@f1f9056d69addcc7b59be128e417a9e7338cbdab
+  - carlkidcrypto/shared-workflows/shared/docs-continuous-improvement-core.md@dd527027d62a8d89855427dab983e34eca4bfcb2
+  - carlkidcrypto/shared-workflows/shared/pr-preflight-checklist.md@dd527027d62a8d89855427dab983e34eca4bfcb2
 ---
 
 # Documentation Continuous Improvement
