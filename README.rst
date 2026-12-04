@@ -100,7 +100,7 @@ Docker
 ======
 
 The combined Matterbridge and ``purpleair_data_logger`` container files are in
-`docker <docker>`__. The image uses Ubuntu 26.04, Node.js 26, and host networking
+`docker <docker>`__. The image is based on ``node:26-slim`` (Node.js 26), and host networking
 so Matter mDNS and UDP traffic can reach the local network. Build and start it
 from this directory:
 
@@ -261,7 +261,7 @@ octets, for example ``purple-air-84-a1-4b``.
 Verify the image from WSL
 -------------------------
 
-The container build uses Ubuntu 26.04, Node.js 26, the latest npm and npx
+The container build uses the ``node:26-slim`` base image (Node.js 26), the latest npm and npx
 available for that Node release, the Matterbridge version pinned in
 ``docker/package.json``, and the ``purpleair-data-logger`` version pinned in
 ``docker/requirements.txt`` on Python 3.14. When Docker Desktop's Linux engine is
