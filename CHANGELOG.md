@@ -1,6 +1,55 @@
-Last Updated: 2026-11-19 00:07:54 UTC
+Last Updated: 2026-12-10 21:00:50 UTC
 
 # Changelog
+<a name="v2026.12.10-beta.0"></a>
+
+## [v2026.12.10-beta.0](https://github.com/carlkidcrypto/purpleair-matterbridge/compare/v2026.11.18...v2026.12.10-beta.0) (2026-12-10)
+
+### Changes
+
+#### Bug Fixes
+
+- fix(docker): resolve all 6 SonarCloud security vulnerabilities in Dockerfile ([#209](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/209))
+
+#### Documentation Updates
+
+- docs: improve documentation ([#222](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/222))
+- docs: add versioned documentation for v2026.11.18 ([#190](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/190))
+
+#### Maintenance
+
+- chore(release): bump version to 2026.12.10-beta.0 ([#233](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/233))
+- chore(deps): bump the python-dependencies group ([#230](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/230))
+- chore(deps-dev): bump the npm-dependencies group with 2 updates ([#229](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/229))
+- chore(deps): bump matterbridge in /docker in the npm-dependencies group ([#228](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/228))
+- chore(ci): bump carlkidcrypto/shared-workflows to 1ab790be0b61 ([#227](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/227))
+- chore(deps-dev): bump the npm-dependencies group with 5 updates ([#221](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/221))
+- chore(deps): bump the python-dependencies group ([#220](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/220))
+- chore(deps): bump matterbridge in /docker in the npm-dependencies group ([#219](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/219))
+- chore(aw): run gh aw upgrade and recompile lock files ([#218](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/218))
+- chore(ci): bump carlkidcrypto/shared-workflows pin to ccb67b7 ([#216](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/216))
+- chore(ci): bump carlkidcrypto/shared-workflows pin to dd52702 ([#215](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/215))
+- chore(deps): bump matterbridge in /docker in the npm-dependencies group ([#210](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/210))
+- chore(deps): bump pg8000 in /docker in the python-dependencies group ([#211](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/211))
+- chore(deps-dev): bump the npm-dependencies group with 4 updates ([#212](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/212))
+- chore(ci): bump carlkidcrypto/shared-workflows to f1f9056d69ad ([#214](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/214))
+- chore(release): prepare beta release v2026.11.24-beta.0 ([#206](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/206))
+- chore(ci): bump shared-workflows to eeefdd5 ([#205](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/205))
+- chore(ci): bump carlkidcrypto/shared-workflows to 22f04e222fa07048891327e4d34bb174d36e7bfa ([#203](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/203))
+- chore(ci): adopt shared-workflows reusable_docker_publish and Tier 2/3 fragments ([#200](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/200))
+- chore(ci): import pr-preflight-checklist in gh-aw workflow and retire actionlint-version.txt ([#199](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/199))
+- chore(deps): bump the github-actions group across 1 directory with 3 updates ([#197](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/197))
+- chore(deps-dev): bump the npm-dependencies group with 2 updates ([#196](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/196))
+- chore(deps): bump matterbridge in /docker in the npm-dependencies group ([#195](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/195))
+- chore(ci): migrate publish_npm and sphinx_build to shared-workflows ([#193](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/193))
+- chore(ci): migrate verify_syntax and copilot-setup-steps to shared-workflows ([#192](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/192))
+
+#### Updates & Improvements
+
+- [changelog] Update CHANGELOG.md ([#191](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/191))
+
+---
+
 <a name="v2026.11.18"></a>
 
 ## [v2026.11.18](https://github.com/carlkidcrypto/purpleair-matterbridge/compare/v1.1.0...v2026.11.18) (2026-11-18)
