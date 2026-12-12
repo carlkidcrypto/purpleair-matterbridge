@@ -1,6 +1,27 @@
-Last Updated: 2026-12-10 21:00:50 UTC
+Last Updated: 2026-12-11 16:58:28 UTC
 
 # Changelog
+<a name="v2026.12.11-beta.0"></a>
+
+## [v2026.12.11-beta.0](https://github.com/carlkidcrypto/purpleair-matterbridge/compare/v2026.12.10-beta.0...v2026.12.11-beta.0) (2026-12-11)
+
+### Changes
+
+#### Documentation Updates
+
+- docs: add versioned documentation for v2026.12.10-beta.0 ([#235](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/235))
+
+#### Maintenance
+
+- chore(release): bump logger to 2026.12.10b0 (Python 3.14 wheels) and release to 2026.12.11-beta.0 ([#237](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/237))
+- chore(ci): bump carlkidcrypto/shared-workflows to f63a49428469 ([#238](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/238))
+
+#### Updates & Improvements
+
+- [changelog] Update CHANGELOG.md ([#234](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/234))
+
+---
+
 <a name="v2026.12.10-beta.0"></a>
 
 ## [v2026.12.10-beta.0](https://github.com/carlkidcrypto/purpleair-matterbridge/compare/v2026.11.18...v2026.12.10-beta.0) (2026-12-10)
