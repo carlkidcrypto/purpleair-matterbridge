@@ -8,11 +8,10 @@ The `release_tools/` directory provides release utilities for `purpleair-matterb
 
 ## Available Tools
 
-### `bump_version.sh` (or `release.sh`)
+### `release.sh`
 
 Atomically bumps version strings across npm package metadata, lockfiles, plugin configuration, and Sphinx documentation. Optionally bumps `purpleair-data-logger` dependency.
 
-- **Aliases**: `release_tools/release.sh` is a symlink to `bump_version.sh`.
 - **Validation**: Supports Semantic Versioning (e.g. `1.1.0-alpha.3`, `1.1.0`).
 - **Auto-detection**: Automatically extracts current version from `package.json` if omitted.
 - **Safety checks**:
@@ -27,13 +26,13 @@ Dedicated script for synchronizing the `purpleair-data-logger` dependency versio
 
 ```bash
 # Preview changes without modifying files
-./release_tools/bump_version.sh --dry-run 1.1.0-alpha.3
+./release_tools/release.sh --dry-run 1.1.0-alpha.3
 
 # Bump version and automatically verify formatting, linting, typechecking, tests, build, and docs (-W)
-./release_tools/bump_version.sh --verify 1.1.0-alpha.3
+./release_tools/release.sh --verify 1.1.0-alpha.3
 
 # Bump both plugin version and purpleair-data-logger dependency version
-./release_tools/bump_version.sh --verify 1.1.0-alpha.3 1.6.0
+./release_tools/release.sh --verify 1.1.0-alpha.3 1.6.0
 
 # Bump only purpleair-data-logger dependency
 ./release_tools/bump_purpleair_data_logger.sh 1.6.0
@@ -52,7 +51,7 @@ Dedicated script for synchronizing the `purpleair-data-logger` dependency versio
 
 ## Managed File Touchpoints
 
-When running `bump_version.sh` in `purpleair-matterbridge`, the following files are synchronized:
+When running `release.sh` in `purpleair-matterbridge`, the following files are synchronized:
 
 1. `package.json` &mdash; npm plugin package version
 2. `package-lock.json` &mdash; npm dependency lockfile
@@ -74,7 +73,7 @@ If a logger version is specified:
    ```
 2. **Execute version bump with verification**:
    ```bash
-   ./release_tools/bump_version.sh --verify 1.1.0-alpha.3
+   ./release_tools/release.sh --verify 1.1.0-alpha.3
    ```
 3. **Inspect the git status and diff**:
    ```bash
