@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   publish:
-    uses: carlkidcrypto/shared-workflows/.github/workflows/reusable_npm_publish.yml@ecdb36b050d7b41636d2ff9dd9d8fdf0329f2f11
+    uses: carlkidcrypto/shared-workflows/.github/workflows/reusable_npm_publish.yml@8547acd05c15c5727e663fb842576fc190030684
     with:
       install-cmd: 'npm ci && npm install -g matterbridge@3.10.7 && npm link matterbridge'
       test-cmd: 'npm run typecheck && npm test && npm run lint && npm run format:check'
