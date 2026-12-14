@@ -20,7 +20,7 @@ jobs:
       contents: read
       pages: write
       id-token: write
-    uses: carlkidcrypto/shared-workflows/.github/workflows/reusable_sphinx_build.yml@ecdb36b050d7b41636d2ff9dd9d8fdf0329f2f11
+    uses: carlkidcrypto/shared-workflows/.github/workflows/reusable_sphinx_build.yml@8547acd05c15c5727e663fb842576fc190030684
     with:
       landing-dir: 'sphinx_docs_build/landing'
       extra-requirements-file: 'sphinx_docs_build/landing/requirements.txt'
@@ -71,46 +71,16 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      - name: Copy locked documentation and update landing page
+      - name: Copy locked documentation
         env:
           VERSION: ${{ github.event.release.tag_name }}
         run: |
           mkdir -p docs
           rm -rf "docs/html_${VERSION}"
           cp -r "/tmp/html_${VERSION}" "docs/html_${VERSION}"
-          python3 - <<'EOF'
-          import pathlib
-          import re
 
-          def sort_key(ver_str):
-              try:
-                  from packaging.version import parse
-                  return parse(ver_str.lstrip("v"))
-              except Exception:
-                  return ver_str
-
-          docs_dir = pathlib.Path("docs")
-          index_path = pathlib.Path("sphinx_docs_build/landing/source/index.rst")
-          raw_versions = [
-              path.name.removeprefix("html_")
-              for path in docs_dir.iterdir()
-              if path.is_dir() and path.name.startswith("html_")
-          ]
-          versions = sorted(raw_versions, key=sort_key, reverse=True)
-          entries = ["* `Latest Version <./html/index.html>`_", ""]
-          entries.extend(f"* `{version} <./html_{version}/index.html>`_" for version in versions)
-          replacement = ".. VERSION_LIST_START\n\n" + "\n".join(entries) + "\n\n.. VERSION_LIST_END"
-          content = index_path.read_text()
-          updated, count = re.subn(
-              r"\.\. VERSION_LIST_START\n.*?\.\. VERSION_LIST_END",
-              replacement,
-              content,
-              flags=re.DOTALL,
-          )
-          if count != 1:
-              raise SystemExit("landing page version-list sentinels not found exactly once")
-          index_path.write_text(updated)
-          EOF
+      - name: Update landing page version list
+        uses: carlkidcrypto/shared-workflows/actions/update-versioned-docs@8547acd05c15c5727e663fb842576fc190030684
 
       - name: Install landing page requirements
         run: python -m pip install -r sphinx_docs_build/landing/requirements.txt
