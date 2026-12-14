@@ -25,8 +25,8 @@ network:
 tools:
   bash: true
 imports:
-  - carlkidcrypto/shared-workflows/shared/docs-continuous-improvement-core.md@8547acd05c15c5727e663fb842576fc190030684
-  - carlkidcrypto/shared-workflows/shared/pr-preflight-checklist.md@8547acd05c15c5727e663fb842576fc190030684
+  - carlkidcrypto/shared-workflows/shared/docs-continuous-improvement-core.md@a4fd4c862d701ebca58944ad31ec99267c5dcda1
+  - carlkidcrypto/shared-workflows/shared/pr-preflight-checklist.md@a4fd4c862d701ebca58944ad31ec99267c5dcda1
 ---
 
 # Documentation Continuous Improvement
@@ -42,7 +42,7 @@ Review and improve this repository's documentation gradually over time.
 
 ## Repo-Specific Rules
 
-- Run `python3 .github/scripts/audit_docs.py` (and `--fix` if issues are found) before manual reads.
+- Run `audit_docs.py` (resolved per `shared/docs-continuous-improvement-core.md`, with `--fix` if issues are found) before manual reads.
 - Keep npm, Docker, Matterbridge, PurpleAir logger, Matter commissioning, mDNS/networking, firewall, IPv6, controller-sharing, and cron guidance aligned with `src/`, `package.json`, and Docker files.
 - Highlight safety around `--fdr`, persistent volumes, commissioning state, firewall rules, and immutable Docker image tags.
 - Keep examples privacy-safe using placeholders (`FULL_PATH_TO_SCRIPT`, `FULL_PATH_TO_SETTINGS_FILE`, `YOUR_LAN_INTERFACE`); never expose personal paths, IPs, hostnames, or tokens.
