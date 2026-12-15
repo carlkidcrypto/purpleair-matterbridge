@@ -31,7 +31,7 @@ network:
 tools:
   bash: true
 imports:
-  - carlkidcrypto/shared-workflows/shared/auto-release-notes-core.md@8547acd05c15c5727e663fb842576fc190030684
+  - carlkidcrypto/shared-workflows/shared/auto-release-notes-core.md@a4fd4c862d701ebca58944ad31ec99267c5dcda1
 ---
 
 # Auto Update Release Notes
@@ -46,22 +46,11 @@ When a new release is published, generate and update its GitHub release notes fr
 
 ## Steps
 
-Use `.github/scripts/generate_release_notes.py` (pass `--additional-context "<context>"` when `additional_context` is non-empty):
+Use `$GEN_SCRIPT` (resolved per `shared/auto-release-notes-core.md`; pass `--additional-context "<context>"` when `additional_context` is non-empty):
 
-- **`release: published`**:
-  ```bash
-  mkdir -p /tmp/gh-aw/agent
-  python3 .github/scripts/generate_release_notes.py --tag "${{ github.event.release.tag_name }}" --output-file /tmp/gh-aw/agent/release_notes.md
-  ```
-  Review `/tmp/gh-aw/agent/release_notes.md` and update the release via `update_release` (or `--publish`).
-- **`workflow_dispatch` (`backfill_all: true`)**:
-  ```bash
-  python3 .github/scripts/generate_release_notes.py --backfill --publish
-  ```
-- **`workflow_dispatch` (`backfill_all: false` or unset)**:
-  ```bash
-  python3 .github/scripts/generate_release_notes.py --latest --publish
-  ```
+- **`release: published`**: run `python3 "$GEN_SCRIPT" --tag "${{ github.event.release.tag_name }}" --output-file /tmp/gh-aw/agent/release_notes.md`, review `/tmp/gh-aw/agent/release_notes.md`, and update the release via `update_release` (or `--publish`).
+- **`workflow_dispatch` (`backfill_all: true`)**: run `python3 "$GEN_SCRIPT" --backfill --publish`.
+- **`workflow_dispatch` (`backfill_all: false` or unset)**: run `python3 "$GEN_SCRIPT" --latest --publish`.
 
 ## Repo-Specific Constraints
 
