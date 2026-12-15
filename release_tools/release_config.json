@@ -1,0 +1,16 @@
+{
+  "version_source": "package.json",
+  "excludes": [],
+  "semver_files": [
+    "purpleair-matterbridge.config.json",
+    "sphinx_docs_build/source/conf.py"
+  ],
+  "extra_files": [],
+  "verify_commands": [
+    ["npm", "run", "format:check"],
+    ["npm", "run", "lint"],
+    ["npm", "run", "typecheck"],
+    ["npm", "test"],
+    ["npm", "run", "build"]
+  ]
+}
