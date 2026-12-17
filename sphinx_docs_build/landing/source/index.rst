@@ -35,14 +35,11 @@ Select a version of the documentation to browse:
 .. VERSION_LIST_START
 
 * `Latest Version <./html/index.html>`_
-
+* `v2026.12.16-beta.0 <./html_v2026.12.16-beta.0/index.html>`_
 * `v2026.12.11-beta.0 <./html_v2026.12.11-beta.0/index.html>`_
 * `v2026.12.10-beta.0 <./html_v2026.12.10-beta.0/index.html>`_
 * `v2026.11.18 <./html_v2026.11.18/index.html>`_
 * `v1.1.0 <./html_v1.1.0/index.html>`_
-* `v1.1.0-alpha.2 <./html_v1.1.0-alpha.2/index.html>`_
-* `v1.1.0-alpha.1 <./html_v1.1.0-alpha.1/index.html>`_
-* `v1.1.0-alpha.0 <./html_v1.1.0-alpha.0/index.html>`_
 * `v1.0.9 <./html_v1.0.9/index.html>`_
 * `v0.1.0 <./html_v0.1.0/index.html>`_
 
