@@ -1,6 +1,33 @@
-Last Updated: 2026-12-11 16:58:28 UTC
+Last Updated: 2026-12-17 07:18:18 UTC
 
 # Changelog
+<a name="v2026.12.16-beta.0"></a>
+
+## [v2026.12.16-beta.0](https://github.com/carlkidcrypto/purpleair-matterbridge/compare/v2026.12.11-beta.0...v2026.12.16-beta.0) (2026-12-16)
+
+### Changes
+
+#### Documentation Updates
+
+- docs: add versioned documentation for v2026.12.11-beta.0 ([#240](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/240))
+
+#### Maintenance
+
+- chore(deps): bump purpleair-api and purpleair-data-logger to 2026.12.16b0 ([#254](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/254))
+- chore(release): bump version to v2026.12.16-beta.0 ([#253](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/253))
+- chore(ci): bump shared-workflows SHA to 1713fb5 ([#252](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/252))
+- chore(release_tools): migrate release.sh to shared-workflows shim + release_config.json ([#249](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/249))
+- chore(ci): bump shared-workflows SHA to a4fd4c8 and remove duplicated scripts ([#248](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/248))
+- chore(ci): bump shared-workflows SHA, enable validate-repo-configs, and slim gh-aw workflows ([#247](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/247))
+- chore: wrap release_tools/release.sh to bump_version.sh ([#246](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/246))
+- chore(ci): bump carlkidcrypto/shared-workflows to ecdb36b050d7 ([#245](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/245))
+
+#### Updates & Improvements
+
+- [changelog] Update CHANGELOG.md ([#239](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/239))
+
+---
+
 <a name="v2026.12.11-beta.0"></a>
 
 ## [v2026.12.11-beta.0](https://github.com/carlkidcrypto/purpleair-matterbridge/compare/v2026.12.10-beta.0...v2026.12.11-beta.0) (2026-12-11)
