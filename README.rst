@@ -100,9 +100,9 @@ Docker
 ======
 
 The combined Matterbridge and ``purpleair_data_logger`` container files are in
-`docker <docker>`__. The image is based on ``node:26-slim`` (Node.js 26), and host networking
-so Matter mDNS and UDP traffic can reach the local network. Build and start it
-from this directory:
+`docker <docker>`__. The image is based on ``node:26-slim`` (Node.js 26) and
+uses host networking so Matter mDNS and UDP traffic can reach the local network.
+Build and start it from this directory:
 
 .. code-block:: bash
 
@@ -293,7 +293,7 @@ The final command should print:
 
 .. code-block:: text
 
-   1.6.0
+   2026.12.16b0
 
 Published image tags
 --------------------

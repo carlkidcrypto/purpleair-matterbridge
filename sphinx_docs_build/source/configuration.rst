@@ -8,15 +8,19 @@ The example configuration is in
 The supported settings are:
 
 ``feedUrl``
-    HTTP or HTTPS URL for the Matter-shaped PurpleAir feed.
+    HTTP or HTTPS URL for the Matter-shaped PurpleAir feed. The default is
+    ``http://127.0.0.1:9855/matter/sensors``.
 ``pollIntervalSeconds``
     Positive integer interval between feed requests. The default is 60.
 ``requestTimeoutSeconds``
     Positive integer HTTP timeout. The default is 10.
 ``whiteList`` and ``blackList``
     Matterbridge device selection settings.
+``debug``
+    Enable debug logging for the plugin. The default is ``false``.
 ``unregisterOnShutdown``
-    Whether registered endpoints should be removed during shutdown.
+    Whether registered endpoints should be removed during shutdown. The default
+    is ``false``; intended for development only.
 
 Docker
 ------
