@@ -1,6 +1,39 @@
-Last Updated: 2026-12-17 07:18:18 UTC
+Last Updated: 2026-12-21 04:21:43 UTC
 
 # Changelog
+<a name="v2026.12.20"></a>
+
+## [v2026.12.20](https://github.com/carlkidcrypto/purpleair-matterbridge/compare/v2026.12.16-beta.0...v2026.12.20) (2026-12-20)
+
+### Changes
+
+#### Bug Fixes
+
+- fix(docs): rename .github/README.md to .github/AI_TOOLING.md so GitHub renders root README ([#263](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/263))
+
+#### Documentation Updates
+
+- docs(iter-4): add TSDoc comments to platform module and endpoint helpers ([#271](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/271))
+- docs(iter-3): refine Sphinx overview formatting and align landing page with tested controllers ([#270](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/270))
+- docs(iter-2): align software requirements with Dockerfile, update script, and CalSemVer ([#269](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/269))
+- docs(iter-1): deduplicate PLATFORMS-TESTED and align WSL Docker base image ([#268](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/268))
+- docs: improve documentation ([#265](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/265))
+- docs: add versioned documentation for v2026.12.16-beta.0 ([#256](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/256))
+
+#### Maintenance
+
+- chore(release): prepare stable release v2026.12.20 and bump purpleair deps ([#274](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/274))
+- chore(aw): upgrade gh-aw to v1.4.8 and recompile agentic workflows ([#264](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/264))
+- chore(ci): bump shared-workflows to e3c8f17 and migrate tests.yml ([#261](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/261))
+- chore(deps): bump matterbridge in /docker in the npm-dependencies group ([#260](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/260))
+- chore(deps-dev): bump the npm-dependencies group with 3 updates ([#259](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/259))
+
+#### Updates & Improvements
+
+- [changelog] Update CHANGELOG.md ([#255](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/255))
+
+---
+
 <a name="v2026.12.16-beta.0"></a>
 
 ## [v2026.12.16-beta.0](https://github.com/carlkidcrypto/purpleair-matterbridge/compare/v2026.12.11-beta.0...v2026.12.16-beta.0) (2026-12-16)
