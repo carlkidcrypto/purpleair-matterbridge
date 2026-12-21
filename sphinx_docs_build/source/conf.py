@@ -3,7 +3,7 @@
 project = "purpleair-matterbridge"
 copyright = "2026, carlkidcrypto"
 author = "carlkidcrypto"
-release = "2026.12.16-beta.0"
+release = "2026.12.20"
 
 extensions = []
 templates_path = ["_templates"]
