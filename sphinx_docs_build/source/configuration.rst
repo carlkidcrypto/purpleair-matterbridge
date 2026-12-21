@@ -14,6 +14,11 @@ The supported settings are:
     Positive integer interval between feed requests. The default is 60.
 ``requestTimeoutSeconds``
     Positive integer HTTP timeout. The default is 10.
+``pressureChangeThresholdHpa``
+    Non-negative integer minimum barometric pressure change (in hPa / 0.1 kPa
+    Matter units) required before emitting a ``PressureMeasurement`` update.
+    The default is ``2`` to filter out ±1 hPa sensor jitter; set to ``0`` to
+    publish every poll.
 ``whiteList`` and ``blackList``
     Matterbridge device selection settings.
 ``debug``

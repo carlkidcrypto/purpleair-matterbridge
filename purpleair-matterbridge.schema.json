@@ -36,6 +36,13 @@
       "minimum": 1,
       "default": 10
     },
+    "pressureChangeThresholdHpa": {
+      "title": "Pressure Change Threshold (hPa)",
+      "description": "Minimum barometric pressure change in hPa (0.1 kPa Matter units) required before emitting a Matter pressure update. Set to 0 to report every poll.",
+      "type": "integer",
+      "minimum": 0,
+      "default": 2
+    },
     "whiteList": {
       "title": "White List",
       "description": "Expose only selected sensors when the list is non-empty.",

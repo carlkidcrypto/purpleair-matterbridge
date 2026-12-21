@@ -77,7 +77,8 @@ matterbridge \
 matterbridge \
     --docker \
     --bridge \
-    --productName "Purple Air Matterbridge" \
+    --vendorName "PurpleAir" \
+    --productName "Purple Air Matter bridge" \
     --novirtual \
     --nosudo \
     $mdns_args &
