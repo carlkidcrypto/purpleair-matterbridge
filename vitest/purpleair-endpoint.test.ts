@@ -14,7 +14,10 @@ import {
 
 import type { PurpleAirReading } from "../src/purpleair-client.js";
 import {
+  BRIDGE_DISPLAY_NAME,
+  PLUGIN_PRODUCT_URL,
   createPurpleAirEndpoint,
+  parseSoftwareVersionNumber,
   purpleAirDeviceName,
   purpleAirSerialNumber,
   updatePurpleAirEndpoint,
@@ -106,5 +109,67 @@ describe("PurpleAir Matter endpoint", () => {
       0xfff1,
     );
     expect(endpoint.deviceName).toBe("purple-air-84-a1-4b");
+  });
+
+  it("encodes CalSemVer release strings into numeric Matter softwareVersion values", () => {
+    expect(parseSoftwareVersionNumber("2026.12.20")).toBe(20261220);
+    expect(parseSoftwareVersionNumber("v2026.12.16-beta.0")).toBe(20261216);
+    expect(parseSoftwareVersionNumber(undefined)).toBe(1);
+    expect(parseSoftwareVersionNumber("invalid")).toBe(1);
+  });
+
+  it("populates bridged device basic information with repo release version and bridge label", () => {
+    const spy = vi.spyOn(
+      MatterbridgeEndpoint.prototype,
+      "createDefaultBridgedDeviceBasicInformationClusterServer",
+    );
+    createPurpleAirEndpoint({ ...reading, hardwareModel: "PA-II" }, 0xfff1, "2026.12.20");
+    expect(spy).toHaveBeenCalledWith(
+      "Back porch",
+      "purpleair-123456",
+      0xfff1,
+      "PurpleAir",
+      "PurpleAir Air Quality Sensor",
+      20261220,
+      "2026.12.20",
+      undefined,
+      "PA-II",
+      BRIDGE_DISPLAY_NAME,
+      PLUGIN_PRODUCT_URL,
+    );
+    spy.mockRestore();
+  });
+
+  it("suppresses noisy pressure updates below the configured deadband and tracks slow drift", async () => {
+    const endpoint = createPurpleAirEndpoint(reading, 0xfff1);
+    const updateSpy = vi.spyOn(endpoint, "updateAttribute").mockResolvedValue(true);
+
+    // +1 hPa jitter with 2 hPa threshold -> suppressed, lastReportedPressure stays 926
+    const afterJitter = await updatePurpleAirEndpoint(
+      endpoint,
+      { ...reading, pressure: 927 },
+      { lastReportedPressure: 926, pressureChangeThresholdHpa: 2 },
+    );
+    expect(afterJitter).toBe(926);
+    expect(updateSpy).not.toHaveBeenCalledWith(PressureMeasurement, "measuredValue", 927);
+
+    // Slow drift to 928 (+2 hPa relative to last reported 926) -> emitted, updates baseline to 928
+    const afterDrift = await updatePurpleAirEndpoint(
+      endpoint,
+      { ...reading, pressure: 928 },
+      { lastReportedPressure: afterJitter, pressureChangeThresholdHpa: 2 },
+    );
+    expect(afterDrift).toBe(928);
+    expect(updateSpy).toHaveBeenCalledWith(PressureMeasurement, "measuredValue", 928);
+
+    // Threshold 0 -> always emits every poll
+    updateSpy.mockClear();
+    const afterZero = await updatePurpleAirEndpoint(
+      endpoint,
+      { ...reading, pressure: 928 },
+      { lastReportedPressure: 928, pressureChangeThresholdHpa: 0 },
+    );
+    expect(afterZero).toBe(928);
+    expect(updateSpy).toHaveBeenCalledWith(PressureMeasurement, "measuredValue", 928);
   });
 });
