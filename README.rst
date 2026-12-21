@@ -274,7 +274,7 @@ unavailable, use the Docker Engine installed inside WSL:
    docker build \
    	--progress=plain \
    	-f docker/Dockerfile \
-   	-t purpleair-matterbridge:logger-2026.12.16b0 .
+   	-t purpleair-matterbridge:logger-2026.12.20 .
 
 The build output should show the Matterbridge TypeScript build completing and
 the logger package being installed. Verify the generated image and the
@@ -282,18 +282,18 @@ published logger module with:
 
 .. code-block:: bash
 
-   docker image inspect purpleair-matterbridge:logger-2026.12.16b0
+   docker image inspect purpleair-matterbridge:logger-2026.12.20
 
    docker run --rm \
    	--entrypoint /opt/logger-venv/bin/python \
-   	purpleair-matterbridge:logger-2026.12.16b0 \
+   	purpleair-matterbridge:logger-2026.12.20 \
    	-c 'import importlib.metadata as m; print(m.version("purpleair-data-logger"))'
 
 The final command should print:
 
 .. code-block:: text
 
-   2026.12.16b0
+   2026.12.20
 
 Published image tags
 --------------------
