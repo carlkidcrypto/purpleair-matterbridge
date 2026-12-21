@@ -46,15 +46,35 @@ export function pm25ToAqi(pm25: number): number {
 
 const MAC_ADDRESS_PATTERN = /^(?:[0-9a-f]{2}[:-]){5}[0-9a-f]{2}$/i;
 
+/**
+ * Normalize a PurpleAir sensor name for Matter display.
+ *
+ * When `sensorName` is a colon- or hyphen-delimited MAC address, returns
+ * `purple-air-<last-three-octets>` in lowercase; otherwise preserves the name as-is.
+ */
 export function purpleAirDeviceName(sensorName: string): string {
   if (!MAC_ADDRESS_PATTERN.test(sensorName)) return sensorName;
   return `purple-air-${sensorName.toLowerCase().split(/[:-]/).slice(-3).join("-")}`;
 }
 
+/**
+ * Build the stable Matter endpoint ID and serial number (`purpleair-<sensorIndex>`).
+ */
 export function purpleAirSerialNumber(sensorIndex: string): string {
   return `purpleair-${sensorIndex}`;
 }
 
+/**
+ * Create a bridged Matter `airQualitySensor` endpoint populated from an initial
+ * PurpleAir reading.
+ *
+ * Attaches Bridged Device Basic Information, Air Quality, Temperature,
+ * Relative Humidity, Pressure, PM1, PM2.5, PM10, and (when present) TVOC clusters.
+ *
+ * @param reading - Validated PurpleAir sensor reading.
+ * @param vendorId - Aggregator vendor ID provided by the host Matterbridge instance.
+ * @returns Configured {@link MatterbridgeEndpoint} ready for registration.
+ */
 export function createPurpleAirEndpoint(
   reading: PurpleAirReading,
   vendorId: number,
@@ -83,6 +103,16 @@ export function createPurpleAirEndpoint(
   return endpoint.addRequiredClusters();
 }
 
+/**
+ * Update a registered PurpleAir Matter endpoint in place with the latest reading.
+ *
+ * Always updates `airQuality`; updates environmental and particulate attributes
+ * only when present in `reading` (and for TVOC, only when the TVOC cluster was
+ * registered on the endpoint).
+ *
+ * @param endpoint - Existing Matterbridge endpoint for the sensor.
+ * @param reading - Latest validated PurpleAir reading.
+ */
 export async function updatePurpleAirEndpoint(
   endpoint: MatterbridgeEndpoint,
   reading: PurpleAirReading,

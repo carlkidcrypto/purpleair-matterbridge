@@ -14,11 +14,19 @@ import {
   updatePurpleAirEndpoint,
 } from "./purpleair-endpoint.js";
 
+/**
+ * Configuration options accepted by the PurpleAir Matterbridge plugin.
+ */
 export type PurpleAirPlatformConfig = BasePlatformConfig & {
+  /** HTTP or HTTPS URL of the PurpleAir Matter JSON feed (default: `http://127.0.0.1:9855/matter/sensors`). */
   feedUrl?: string;
+  /** Positive integer interval in seconds between feed polls (default: `60`). */
   pollIntervalSeconds?: number;
+  /** Positive integer HTTP request timeout in seconds (default: `10`). */
   requestTimeoutSeconds?: number;
+  /** Optional list of sensor names or serial numbers to expose exclusively. */
   whiteList?: string[];
+  /** Optional list of sensor names or serial numbers to exclude from registration. */
   blackList?: string[];
 };
 
@@ -33,6 +41,14 @@ function positiveInteger(value: number | undefined, fallback: number, name: stri
   return resolved;
 }
 
+/**
+ * Matterbridge plugin entrypoint that instantiates {@link PurpleAirPlatform}.
+ *
+ * @param matterbridge - Host Matterbridge platform instance.
+ * @param log - Plugin logger provided by Matterbridge.
+ * @param config - User-supplied plugin configuration.
+ * @returns Initialized PurpleAir dynamic platform instance.
+ */
 export default function initializePlugin(
   matterbridge: PlatformMatterbridge,
   log: AnsiLogger,
@@ -41,6 +57,10 @@ export default function initializePlugin(
   return new PurpleAirPlatform(matterbridge, log, config);
 }
 
+/**
+ * Matterbridge dynamic platform that polls a PurpleAir Matter JSON feed and
+ * exposes each accepted sensor as a bridged Matter Air Quality Sensor endpoint.
+ */
 export class PurpleAirPlatform extends MatterbridgeDynamicPlatform {
   private readonly client: PurpleAirClient;
   private readonly pollIntervalMs: number;
@@ -83,6 +103,9 @@ export class PurpleAirPlatform extends MatterbridgeDynamicPlatform {
     );
   }
 
+  /**
+   * Perform an initial feed poll and start the non-overlapping periodic polling timer.
+   */
   override async onStart(reason?: string): Promise<void> {
     this.log.info(`Starting PurpleAir platform: ${reason ?? "no reason provided"}`);
     await this.ready;
@@ -91,11 +114,18 @@ export class PurpleAirPlatform extends MatterbridgeDynamicPlatform {
     this.pollTimer = setInterval(() => void this.pollOnce(), this.pollIntervalMs);
   }
 
+  /**
+   * Refresh sensor readings after Matterbridge completes endpoint configuration.
+   */
   override async onConfigure(): Promise<void> {
     await super.onConfigure();
     await this.pollOnce();
   }
 
+  /**
+   * Stop the polling timer and optionally unregister all devices when
+   * `unregisterOnShutdown` is enabled in plugin config.
+   */
   override async onShutdown(reason?: string): Promise<void> {
     if (this.pollTimer !== undefined) clearInterval(this.pollTimer);
     this.pollTimer = undefined;
