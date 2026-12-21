@@ -5,9 +5,9 @@ Matter controller, such as Home Assistant, runs elsewhere on the LAN.
 
 ## Build the Docker image from WSL
 
-The combined image is built for Ubuntu 26.04 and installs Node.js 26, the
-latest npm and npx available for that Node release, the Matterbridge version
-pinned in `docker/package.json`, and the `purpleair-data-logger` version pinned
+The combined image is based on `node:26-slim` (Node.js 26), uses the latest npm
+and npx available for that Node release, and installs the Matterbridge version
+pinned in `docker/package.json` and the `purpleair-data-logger` version pinned
 in `docker/requirements.txt` with Python 3.14. Docker Desktop's Linux engine
 does not need to be running when WSL has its own Docker Engine.
 
@@ -20,8 +20,9 @@ docker build \
   -t purpleair-matterbridge:logger-2026.12.16b0 .
 ```
 
-The build should finish after the final runtime-user setup layer. Confirm that
-the image was exported and that the published logger is importable:
+The build should finish after installing the pinned `purpleair-data-logger`
+virtual environment. Confirm that the image was exported and that the published
+logger is importable:
 
 ```bash
 docker image inspect purpleair-matterbridge:logger-2026.12.16b0

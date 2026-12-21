@@ -43,13 +43,7 @@ Pressure Measurement, PM1, PM2.5, PM10, and optional TVOC clusters on the same
 endpoint. The endpoint implementation and automated tests verify those
 clusters; the values are not omitted from the Matter device.
 
-The plugin publishes the canonical Matter `AirQualitySensor` device type
-with the Air Quality, Temperature Measurement, Relative Humidity Measurement,
-Pressure Measurement, PM1, PM2.5, PM10, and optional TVOC clusters on the same
-endpoint. The endpoint implementation and automated tests verify those
-clusters; the values are not omitted from the Matter device.
-
-Two sharing workflows were tested:
+Three sharing workflows were tested:
 
 ### SmartThings first, then Google Home
 
