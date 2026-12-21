@@ -16,14 +16,15 @@ purpleair-matterbridge Documentation
 The **purpleair-matterbridge** plugin bridges `PurpleAir <https://www2.purpleair.com/>`_
 sensor data into the modern `Matter <https://csa-iot.org/all-solutions/matter/>`_ smart home
 ecosystem via `Matterbridge <https://github.com/Luligu/matterbridge>`_. It allows you to
-view real-time air quality, PM2.5 readings, temperature, and humidity directly inside
-**Apple Home**, **Google Home**, and **Home Assistant** without relying on cloud bridges.
+view real-time air quality, PM1/PM2.5/PM10, temperature, humidity, pressure, and optional
+TVOC readings directly inside **Google Home**, **Home Assistant**, **Samsung SmartThings**,
+and other Matter controllers without relying on cloud bridges.
 
 Key Features
 ------------
 
 * **Native Matter Support:** Exposes PurpleAir readings as standard Matter air quality and environmental sensing clusters.
-* **Smart Home Ecosystems:** Compatible with Apple Home, Google Home, Amazon Alexa, and Home Assistant.
+* **Smart Home Ecosystems:** Tested with Google Home, Home Assistant, and Samsung SmartThings, and built on standard Matter clusters for broader controller compatibility.
 * **Local Network First:** Operates locally via IPv6 and mDNS for low latency and high privacy.
 * **Easy Installation:** Distributed as an npm package ready to integrate with Matterbridge.
 
@@ -35,9 +36,7 @@ Select a version of the documentation to browse:
 .. VERSION_LIST_START
 
 * `Latest Version <./html/index.html>`_
-* `v2026.12.16-beta.0 <./html_v2026.12.16-beta.0/index.html>`_
-* `v2026.12.11-beta.0 <./html_v2026.12.11-beta.0/index.html>`_
-* `v2026.12.10-beta.0 <./html_v2026.12.10-beta.0/index.html>`_
+* `v2026.12.20 <./html_v2026.12.20/index.html>`_
 * `v2026.11.18 <./html_v2026.11.18/index.html>`_
 * `v1.1.0 <./html_v1.1.0/index.html>`_
 * `v1.0.9 <./html_v1.0.9/index.html>`_
