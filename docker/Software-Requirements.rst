@@ -11,8 +11,8 @@ Image contents
 --------------
 
 PAMB-001
-   The image SHALL be based on Ubuntu 26.04 or a compatible Linux base that
-   provides the required Node.js and Python runtimes.
+   The image SHALL be based on ``node:26-slim`` or a compatible Linux base
+   that provides the required Node.js and Python runtimes.
 
 PAMB-002
    The image SHALL provide Node.js 26 and SHALL provide the latest npm and
@@ -79,8 +79,9 @@ PAMB-017
    replacing the running container and SHALL NOT build the image locally.
 
 PAMB-018
-   The registry update script SHALL support GHCR by default and SHALL support
-   Docker Hub when ``--image-repository`` is explicitly provided.
+   The registry update script SHALL default to Docker Hub with automatic
+   newest-tag lookup and SHALL support other registries such as GHCR when
+   ``--image-repository`` and ``--image-tag`` are explicitly provided.
 
 Networking and persistence
 --------------------------
