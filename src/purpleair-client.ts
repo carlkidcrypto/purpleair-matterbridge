@@ -1,20 +1,40 @@
+/**
+ * Normalized sensor reading parsed from a PurpleAir Matter JSON feed item.
+ */
 export interface PurpleAirReading {
+  /** Stringified non-negative integer PurpleAir `sensor_index`. */
   sensorIndex: string;
+  /** Human-readable sensor name (falls back to `PurpleAir <sensorIndex>`). */
   sensorName: string;
+  /** Optional sensor firmware version string. */
   firmwareVersion?: string;
+  /** Optional sensor hardware model identifier. */
   hardwareModel?: string;
+  /** Matter AirQuality enumeration value (`0` through `6`). */
   airQuality: number;
+  /** Optional Matter-scaled temperature (`measuredValue`, hundredths of °C). */
   temperature?: number;
+  /** Optional Matter-scaled relative humidity (`measuredValue`, hundredths of %). */
   humidity?: number;
+  /** Optional Matter-scaled barometric pressure (`measuredValue`, tenths of kPa). */
   pressure?: number;
+  /** Optional PM1 concentration in µg/m³ (unscaled). */
   pm1?: number;
+  /** Optional PM2.5 concentration in µg/m³ (unscaled). */
   pm25?: number;
+  /** Optional PM10 concentration in µg/m³ (unscaled). */
   pm10?: number;
+  /** Optional TVOC concentration in µg/m³ (unscaled). */
   tvoc?: number;
 }
 
+/**
+ * Result of parsing a PurpleAir Matter JSON feed response.
+ */
 export interface PurpleAirFeed {
+  /** Validated sensor readings accepted from the feed. */
   readings: PurpleAirReading[];
+  /** Per-sensor validation or duplicate-index warnings for skipped entries. */
   warnings: string[];
 }
 
@@ -136,6 +156,18 @@ function parseReading(value: unknown, position: number): PurpleAirReading {
   };
 }
 
+/**
+ * Validate and normalize a raw PurpleAir Matter JSON feed payload.
+ *
+ * Throws if the top-level response is not an object or lacks a `sensors` array.
+ * Individual malformed or duplicate-index sensor entries are isolated and
+ * recorded in {@link PurpleAirFeed.warnings} without suppressing valid sensors.
+ * Prefers unscaled `_raw` concentration values and falls back to dividing legacy
+ * cluster density attributes by `100`.
+ *
+ * @param value - Decoded JSON payload from the PurpleAir Matter feed.
+ * @returns Validated readings and any per-sensor warnings.
+ */
 export function parsePurpleAirFeed(value: unknown): PurpleAirFeed {
   const root = objectAt(value, "response");
   if (!Array.isArray(root.sensors)) throw new Error("response.sensors must be an array");
@@ -157,7 +189,15 @@ export function parsePurpleAirFeed(value: unknown): PurpleAirFeed {
   return { readings, warnings };
 }
 
+/**
+ * HTTP client for fetching and parsing the PurpleAir Matter JSON feed.
+ */
 export class PurpleAirClient {
+  /**
+   * @param feedUrl - HTTP or HTTPS URL of the PurpleAir Matter sensors endpoint.
+   * @param timeoutMs - Positive integer request timeout in milliseconds.
+   * @param fetcher - Optional `fetch` implementation override for testing.
+   */
   constructor(
     private readonly feedUrl: string,
     private readonly timeoutMs: number,
@@ -170,6 +210,12 @@ export class PurpleAirClient {
       throw new Error("timeoutMs must be a positive integer");
   }
 
+  /**
+   * Fetch the configured feed URL with an abort timeout and parse the JSON response.
+   *
+   * @throws If the request times out, fails at the network layer, returns a
+   * non-2xx HTTP status, or produces an invalid top-level payload.
+   */
   async fetchReadings(): Promise<PurpleAirFeed> {
     const response = await this.fetcher(this.feedUrl, {
       signal: AbortSignal.timeout(this.timeoutMs),
