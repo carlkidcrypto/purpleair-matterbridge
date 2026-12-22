@@ -5,7 +5,7 @@
   "pollIntervalSeconds": 60,
   "requestTimeoutSeconds": 10,
   "pressureChangeThresholdHpa": 2,
-  "version": "2026.12.20",
+  "version": "2026.12.21",
   "whiteList": [],
   "blackList": [],
   "debug": false,

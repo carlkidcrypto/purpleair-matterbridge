@@ -66,8 +66,8 @@ export interface UpdatePurpleAirEndpointOptions {
 }
 
 /**
- * Convert a CalSemVer or SemVer release string (for example `2026.12.20` or
- * `2026.12.20-beta.0`) into a positive uint32 Matter `softwareVersion` integer.
+ * Convert a CalSemVer or SemVer release string (for example `2026.12.21` or
+ * `2026.12.21-beta.0`) into a positive uint32 Matter `softwareVersion` integer.
  */
 export function parseSoftwareVersionNumber(versionString: string | undefined): number {
   if (!versionString) return 1;

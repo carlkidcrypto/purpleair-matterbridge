@@ -1,6 +1,6 @@
 {
   "name": "purpleair-matterbridge",
-  "version": "2026.12.20",
+  "version": "2026.12.21",
   "description": "Matterbridge plugin that exposes PurpleAir Matter JSON as bridged Matter air quality sensors",
   "keywords": [
     "air-quality",
