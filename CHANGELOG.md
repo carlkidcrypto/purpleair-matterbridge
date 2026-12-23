@@ -1,6 +1,34 @@
-Last Updated: 2026-12-21 04:21:43 UTC
+Last Updated: 2026-12-22 05:34:06 UTC
 
 # Changelog
+<a name="v2026.12.21"></a>
+
+## [v2026.12.21](https://github.com/carlkidcrypto/purpleair-matterbridge/compare/v2026.12.20...v2026.12.21) (2026-12-21)
+
+### Changes
+
+#### Bug Fixes
+
+- fix(docker): set UV_PYTHON_INSTALL_DIR=/opt/uv-python so /data VOLUME does not shadow python3 ([#281](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/281))
+
+#### Documentation Updates
+
+- docs: add versioned documentation for v2026.12.20 ([#275](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/275))
+
+#### Features
+
+- feat(bridge,pressure): add pressure change deadband and improve bridge metadata ([#279](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/279)) ([#280](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/280))
+
+#### Maintenance
+
+- chore(release): bump version to 2026.12.21 ([#282](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/282))
+
+#### Updates & Improvements
+
+- [changelog] Update CHANGELOG.md ([#276](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/276))
+
+---
+
 <a name="v2026.12.20"></a>
 
 ## [v2026.12.20](https://github.com/carlkidcrypto/purpleair-matterbridge/compare/v2026.12.16-beta.0...v2026.12.20) (2026-12-20)
