@@ -410,3 +410,10 @@ Google Home measurement limitation, and
 firewall, IPv6, mDNS, and commissioning procedures. See
 `TROUBLESHOOTING-WINDOWS-WSL.md <TROUBLESHOOTING-WINDOWS-WSL.md>`_ for Windows/WSL
 commissioning and logging procedures.
+
+Star History
+------------
+
+.. image:: https://api.star-history.com/chart?repos=carlkidcrypto/purpleair-matterbridge&type=date&legend=bottom-right
+   :alt: Star History Chart
+   :target: https://www.star-history.com/?repos=carlkidcrypto%2Fpurpleair-matterbridge&type=date&legend=bottom-right
