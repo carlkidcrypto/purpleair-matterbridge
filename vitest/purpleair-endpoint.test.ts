@@ -112,7 +112,7 @@ describe("PurpleAir Matter endpoint", () => {
   });
 
   it("encodes CalSemVer release strings into numeric Matter softwareVersion values", () => {
-    expect(parseSoftwareVersionNumber("2026.12.21")).toBe(20261221);
+    expect(parseSoftwareVersionNumber("2026.12.29-alpha.0")).toBe(20261229);
     expect(parseSoftwareVersionNumber("v2026.12.16-beta.0")).toBe(20261216);
     expect(parseSoftwareVersionNumber(undefined)).toBe(1);
     expect(parseSoftwareVersionNumber("invalid")).toBe(1);
@@ -123,15 +123,15 @@ describe("PurpleAir Matter endpoint", () => {
       MatterbridgeEndpoint.prototype,
       "createDefaultBridgedDeviceBasicInformationClusterServer",
     );
-    createPurpleAirEndpoint({ ...reading, hardwareModel: "PA-II" }, 0xfff1, "2026.12.21");
+    createPurpleAirEndpoint({ ...reading, hardwareModel: "PA-II" }, 0xfff1, "2026.12.29-alpha.0");
     expect(spy).toHaveBeenCalledWith(
       "Back porch",
       "purpleair-123456",
       0xfff1,
       "PurpleAir",
       "PurpleAir Air Quality Sensor",
-      20261221,
-      "2026.12.21",
+      20261229,
+      "2026.12.29-alpha.0",
       undefined,
       "PA-II",
       BRIDGE_DISPLAY_NAME,
