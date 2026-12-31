@@ -1,6 +1,40 @@
-Last Updated: 2026-12-22 05:34:06 UTC
+Last Updated: 2026-12-31 06:08:00 UTC
 
 # Changelog
+<a name="v2026.12.29-alpha.0"></a>
+
+## [v2026.12.29-alpha.0](https://github.com/carlkidcrypto/purpleair-matterbridge/compare/v2026.12.21...v2026.12.29-alpha.0) (2026-12-30)
+
+### Changes
+
+#### Bug Fixes
+
+- fix(ci): grant checks and pull-requests write permissions for reusable_tests_node ([#299](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/299))
+
+#### Documentation Updates
+
+- docs(readme): add Star History chart ([#301](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/301))
+- docs: add versioned documentation for v2026.12.21 ([#284](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/284))
+
+#### Maintenance
+
+- chore(deps): bump purpleair-api and purpleair-data-logger to 2026.12.29a0 ([#305](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/305))
+- chore(release): v2026.12.29-alpha.0 ([#304](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/304))
+- chore(ci): bump carlkidcrypto/shared-workflows to f28e00b87100 ([#300](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/300))
+- chore(ci): bump shared-workflows pins to e81b0e5 ([#298](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/298))
+- chore(ci): bump shared-workflows pins to 8253c5e ([#297](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/297))
+- chore(deps-dev): bump the npm-dependencies group with 3 updates ([#294](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/294))
+- chore(deps): bump the python-dependencies group ([#293](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/293))
+- chore(deps): bump matterbridge in /docker in the npm-dependencies group ([#292](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/292))
+- chore(deps): bump peter-evans/create-pull-request ([#291](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/291))
+- chore(ci): bump carlkidcrypto/shared-workflows to 15a01813136d ([#290](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/290))
+
+#### Updates & Improvements
+
+- [changelog] Update CHANGELOG.md ([#285](https://github.com/carlkidcrypto/purpleair-matterbridge/issues/285))
+
+---
+
 <a name="v2026.12.21"></a>
 
 ## [v2026.12.21](https://github.com/carlkidcrypto/purpleair-matterbridge/compare/v2026.12.20...v2026.12.21) (2026-12-21)
