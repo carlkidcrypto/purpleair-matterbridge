@@ -18,7 +18,7 @@ safe-outputs:
     base-branch: main
     protected-files: allowed
 timeout-minutes: 15
-max-ai-credits: 25
+max-ai-credits: 50
 model: sonnet
 network:
   allowed: [defaults, github]
