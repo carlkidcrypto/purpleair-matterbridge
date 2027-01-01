@@ -79,7 +79,8 @@ Registration persists. Start the bridge with:
 .. code-block:: bash
 
    "$HOME/.local/bin/matterbridge" --bridge \
-   	--productName "Purple Air Matterbridge" \
+   	--vendorName "PurpleAir" \
+   	--productName "Purple Air Matter bridge" \
    	--novirtual \
    	--nosudo
 
@@ -299,8 +300,9 @@ Published image tags
 --------------------
 
 The Docker publishing workflow targets
-``carlkidcrypto/purpleair-matterbridge-images`` on Docker Hub and the matching
-repository on GHCR. Each build publishes one immutable tag to both registries.
+``carlkidcrypto/purpleair-matterbridge-images`` on Docker Hub and
+``ghcr.io/carlkidcrypto/purpleair-matterbridge`` on GHCR. Each build publishes
+one immutable tag to both registries.
 The immutable tag contains the package version, commit, GitHub run ID, and run
 attempt, for example:
 
@@ -334,8 +336,8 @@ the workflow also builds that release tag and prepares a versioned
 request. Those versioned directories are intentionally tracked so released
 documentation remains locked as the project changes.
 
-The ``Docs Continuous Improvement Every 3 Days`` Agentic Workflow periodically
-reviews source documentation for focused corrections and opens a draft PR on
+The ``Docs Continuous Improvement`` Agentic Workflow runs every 3 days to
+review source documentation for focused corrections and opens a draft PR on
 the ``automation/docs-continuous-improvement`` branch. It excludes generated
 HTML and runtime changes; manual runs are available from the Actions tab.
 
@@ -363,36 +365,38 @@ Before the first publication, authenticate and verify the npm account:
    npm login
    npm whoami
 
-For a new release, update both package metadata files with npm and push the
-generated commit and tag:
+For a new CalSemVer release (``YYYY.M.D`` or ``YYYY.M.D-<preid>.N``), update
+all synchronized version files with ``release_tools/release.sh``, commit the
+bump in a pull request, and merge it to ``main``:
 
 .. code-block:: bash
 
-   npm version patch
-   # or: npm version minor
-   # or: npm version major
-   git push origin main --follow-tags
+   ./release_tools/release.sh --verify 2026.12.29
+   # or for a prerelease:
+   ./release_tools/release.sh --verify 2026.12.29-alpha.0
 
-Then publish the public package. The ``prepublishOnly`` hook automatically cleans
-and rebuilds ``dist``, typechecks, and runs the tests before npm uploads anything:
+To publish manually from the release commit, run ``npm publish``. The
+``prepublishOnly`` hook automatically cleans and rebuilds ``dist``, typechecks,
+and runs the tests before npm uploads anything:
 
 .. code-block:: bash
 
    npm publish --access public
    npm view purpleair-matterbridge version
 
-The ``Publish npm Package`` workflow also publishes automatically when a
-semantic-version tag is pushed. Configure npm trusted publishing for
-``.github/workflows/publish_npm.yml`` first, then use ``npm version`` and push the
-generated tag. The workflow runs the release checks, publishes with npm
-provenance, and does not require an ``NPM_TOKEN`` secret.
+The ``Publish npm Package`` workflow also publishes automatically when a GitHub
+release is published (and supports manual ``workflow_dispatch``). Configure npm
+trusted publishing for ``.github/workflows/publish_npm.yml`` first, then merge
+the version bump and publish a GitHub release for the matching tag. The
+workflow runs the release checks, publishes with npm provenance, and does not
+require an ``NPM_TOKEN`` secret.
 
 Published npm versions are immutable. Never reuse a version that has already
 been published. The complete maintainer runbook, including prereleases,
 registry verification, package inspection, release ordering, and troubleshooting
 is in `npm-publishing.rst <sphinx_docs_build/source/npm-publishing.rst>`_.
 
-When a GitHub release is published, the ``Update Changelog`` Agentic Workflow
+When a GitHub release is published, the ``Update Changelog`` workflow
 generates ``CHANGELOG.md`` with ``git-chglog`` and opens or updates a pull request
 on the ``automation/update-changelog`` branch. It can also be run manually from
 the Actions tab with an optional release tag. The workflow ignores timestamp-
