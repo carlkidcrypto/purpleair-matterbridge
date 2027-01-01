@@ -209,7 +209,8 @@ underlying matter.js protocol stack:
 
 ```bash
 "$HOME/.local/bin/matterbridge" --bridge \
-  --productName "Purple Air Matterbridge" \
+  --vendorName "PurpleAir" \
+  --productName "Purple Air Matter bridge" \
   --novirtual \
   --nosudo \
   --logger error \
@@ -327,7 +328,11 @@ be treated as new again:
 
 ```bash
 "$HOME/.local/bin/matterbridge" --reset
-"$HOME/.local/bin/matterbridge" --bridge
+"$HOME/.local/bin/matterbridge" --bridge \
+  --vendorName "PurpleAir" \
+  --productName "Purple Air Matter bridge" \
+  --novirtual \
+  --nosudo
 ```
 
 4. Confirm startup says `not commissioned` and publishes a commissionable
@@ -344,7 +349,11 @@ and configuration first:
 "$HOME/.local/bin/matterbridge" --factoryreset
 "$HOME/.local/bin/matterbridge" \
   --add /absolute/path/to/purpleair-matterbridge
-"$HOME/.local/bin/matterbridge" --bridge
+"$HOME/.local/bin/matterbridge" --bridge \
+  --vendorName "PurpleAir" \
+  --productName "Purple Air Matter bridge" \
+  --novirtual \
+  --nosudo
 ```
 
 Restore any non-default plugin settings after re-registration. A successful
