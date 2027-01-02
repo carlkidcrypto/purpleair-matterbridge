@@ -40,8 +40,15 @@ MBPA-006
 
 MBPA-007
    The documented bridge launch command SHALL set the Matterbridge aggregator
-   product name to ``Purple Air Matterbridge`` using Matterbridge's supported
-   ``--productName`` option.
+   vendor name to ``PurpleAir`` and product name to ``Purple Air Matter bridge``
+   using Matterbridge's supported ``--vendorName`` and ``--productName``
+   options.
+
+MBPA-008
+   The plugin SHALL accept a non-negative integer ``pressureChangeThresholdHpa``
+   value (default ``2``) specifying the minimum barometric pressure delta in
+   hPa (0.1 kPa Matter units) required before emitting a pressure update, where
+   ``0`` reports every poll.
 
 Feed handling
 -------------
@@ -107,6 +114,12 @@ MBPA-026
    device name as ``purple-air-<last-three-MAC-octets>`` using lowercase,
    hyphen-separated octets. The plugin SHALL preserve source sensor names that
    are not MAC addresses.
+
+MBPA-027
+   When updating a known sensor, the plugin SHALL emit a
+   ``PressureMeasurement`` update only when no pressure has been reported yet
+   or the absolute change from the last reported value meets or exceeds
+   ``pressureChangeThresholdHpa``.
 
 Resilience and lifecycle
 ------------------------
