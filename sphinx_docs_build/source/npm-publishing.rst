@@ -62,26 +62,30 @@ Choose the version
 ------------------
 
 npm versions are immutable: once a version is published, it cannot be reused
-for different contents. Update the version before publishing a new release.
-For a normal release, use npm's version command, which updates ``package.json``
-and ``package-lock.json`` and creates a Git commit and tag when run in a Git
-repository:
+for different contents. This project follows SemVer-compliant Calendar
+Versioning (CalSemVer): ``YYYY.M.D`` for stable releases and
+``YYYY.M.D-<preid>.N`` (for example, ``2026.12.29-alpha.0``) for prereleases,
+without leading zeroes.
+
+Use the repository release helper so ``package.json``, ``package-lock.json``,
+``purpleair-matterbridge.config.json``, and ``sphinx_docs_build/source/conf.py``
+stay synchronized:
 
 .. code-block:: bash
 
-   npm version patch
-   # or: npm version minor
-   # or: npm version major
+   ./release_tools/release.sh --verify 2026.12.29
 
-For a prerelease, use an explicit prerelease identifier:
+For a prerelease, pass the full CalSemVer prerelease string:
 
 .. code-block:: bash
 
-   npm version prerelease --preid=alpha
+   ./release_tools/release.sh --verify 2026.12.29-alpha.0
 
-Review the generated version change and tag before pushing it. If the version
-was changed manually instead, run ``npm install --package-lock-only`` and verify
-that both package files contain the same version.
+Review the generated version diff before committing and opening a release pull
+request. If the version was changed manually instead, run
+``npm install --package-lock-only`` and verify that ``package.json``,
+``package-lock.json``, ``purpleair-matterbridge.config.json``, and
+``sphinx_docs_build/source/conf.py`` all contain the same version.
 
 Publish the package
 -------------------
@@ -114,9 +118,9 @@ Automated publication
 ---------------------
 
 The ``Publish npm Package`` workflow in
-``.github/workflows/publish_npm.yml`` publishes automatically when a semantic
-version tag is pushed. It also supports a manual workflow dispatch. Before
-using it, configure npm trusted publishing for the
+``.github/workflows/publish_npm.yml`` publishes automatically when a GitHub
+release is published (``release: [published]``). It also supports a manual
+workflow dispatch. Before using it, configure npm trusted publishing for the
 ``carlkidcrypto/purpleair-matterbridge`` GitHub repository and select:
 
 * workflow file: ``.github/workflows/publish_npm.yml``;
@@ -125,21 +129,20 @@ using it, configure npm trusted publishing for the
 
 The workflow uses the GitHub Actions OIDC token and publishes with npm
 provenance. It does not require an ``NPM_TOKEN`` repository secret. The
-workflow installs the lockfile, runs type checking, tests, the production
-build, linting, formatting checks, and package inspection before publishing.
+workflow installs the lockfile, links Matterbridge, and runs type checking,
+tests, linting, formatting checks, and ``npm publish`` (which invokes
+``prepublishOnly`` to build ``dist``) before uploading to npm.
 
-To use the automated path, update the package version and push the generated
-commit and tag:
+To use the automated path, merge the version-bump pull request to ``main``,
+then publish a GitHub release whose tag matches ``v<version>`` (or trigger
+``Publish npm Package`` via **Actions > workflow_dispatch**):
 
 .. code-block:: bash
 
-   npm version patch
-   git push origin main --follow-tags
+   ./release_tools/release.sh --verify 2026.12.29
 
-The workflow verifies that the tag version matches ``package.json`` before it
-publishes. npm versions remain immutable, so a failed publication must be
-diagnosed and rerun only when that version has not already reached the npm
-registry.
+npm versions remain immutable, so a failed publication must be diagnosed and
+rerun only when that version has not already reached the npm registry.
 
 Release sequence
 ----------------
@@ -147,19 +150,21 @@ Release sequence
 A recommended release sequence is:
 
 #. Update code, tests, and documentation.
-#. Run the local validation and ``npm pack --dry-run`` checks.
-#. Run ``npm version`` to create the new package version, commit, and tag.
-#. Push the release commit and tag to GitHub.
-#. Publish the npm package with the ``Publish npm Package`` workflow, or use
-   ``npm publish --access public`` for the manual path.
-#. Create the matching GitHub release from the pushed tag.
-#. Allow the documentation workflow to create the locked versioned docs pull
-   request.
-#. Merge the documentation pull request after reviewing the generated snapshot.
+#. Run ``./release_tools/release.sh --verify <YYYY.M.D>`` to synchronize
+   version metadata and run formatting, linting, type checking, tests, and the
+   production build, then check ``npm pack --dry-run``.
+#. Commit the version bump, open a pull request, and merge it into ``main``.
+#. Create and publish the matching GitHub release (tag ``v<version>``).
+#. Verify that the automated ``Publish npm Package`` workflow publishes the
+   package with provenance (or run ``npm publish --access public`` manually if
+   not using trusted publishing).
+#. Allow the ``Sphinx Docs Build`` workflow to open the locked versioned docs
+   pull request, and review and merge that pull request to preserve the
+   released documentation snapshot.
 
-If a GitHub release is created before npm publication, the source tag and npm
-registry can temporarily describe different release states. Publish the npm
-package first, then create the GitHub release for the same version.
+If publishing manually instead of relying on ``Publish npm Package``, publish
+the npm package before creating the GitHub release so the source tag and npm
+registry do not temporarily describe different release states.
 
 Troubleshooting
 ---------------
